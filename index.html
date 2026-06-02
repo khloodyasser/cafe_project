@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Premium Fresh Café</title>
+    <style>
+       
+        :root {
+            --primary-dark: #3d2516;   
+            --primary-mid: #5c3a21;    
+            --accent-gold: #c5a059;  
+            --bg-cream: #fbf8f3;      
+            --card-white: #ffffff;
+            --text-dark: #2b2520;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* أنيميشن لظهور العناصر  */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 1. Header Section - إضافة الصورة الشفافة المدمجة ورا الكلام */
+        header {
+            background-image: url('photos/cafe_bg.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            
+            /* دمج الصورة مع اللون البني */
+            background-color: var(--primary-dark); 
+            background-blend-mode: overlay;
+            
+            color: white;
+            padding: 140px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding-right: 60px; 
+        }
+        header h1 {
+            margin: 0;
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+            animation: fadeInUp 1s ease-out;
+        }
+        header p {
+            font-size: 1.35rem;
+            color: #ece5dd;
+            margin-top: 15px;
+            font-style: italic;
+            animation: fadeInUp 1.3s ease-out;
+        }
+
+        /* 2.  مستطيلات رفيعة بلون بني شفاف */
+        nav {
+            position: fixed;
+            top: 50%;
+            right: 0; 
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+        nav ul {
+            list-style: none;
+            margin: 0; padding: 0;
+            display: flex;
+            flex-direction: column; 
+            gap: 4px; 
+        }
+        nav li {
+            position: relative;
+        }
+        nav a {
+            color: #fbf8f3;
+            text-decoration: none;
+            padding: 20px 10px; 
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            
+            background-color: rgba(139, 98, 69, 0.75); 
+            border-radius: 20px 0px 0px 20px; 
+            
+            writing-mode: vertical-lr;
+            direction: rtl;
+            
+            text-align: center;
+            white-space: nowrap;
+            box-shadow: -3px 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--primary-dark);
+            background-color: rgba(197, 160, 89, 0.95);
+            padding-left: 18px; 
+            box-shadow: -4px 6px 18px rgba(197, 160, 89, 0.4);
+        }
+
+        /* 3. تصميم الأقسام */
+        section {
+            padding: 60px 40px;
+            max-width: 900px;
+            margin: 50px auto; 
+            background: var(--card-white);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(61, 37, 22, 0.03);
+            border: 1px solid rgba(61, 37, 22, 0.05);
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+            position: relative;
+        }
+        section:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 40px rgba(92, 58, 33, 0.08);
+        }
+        
+        section h2 {
+            font-size: 2.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 35px;
+            text-align: center;
+            position: relative;
+        }
+        section h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-gold);
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        .menu-category-title {
+            color: var(--primary-dark);
+            font-size: 1.7rem;
+            margin-top: 45px;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed var(--accent-gold);
+            padding-bottom: 8px;
+            text-align: left;
+        }
+        .menu-subcategory-title {
+            color: var(--primary-mid);
+            font-size: 1.35rem;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-style: italic;
+            text-align: left;
+        }
+
+        #about p {
+            font-size: 1.15rem;
+            color: #555;
+            text-align: justify;
+            text-justify: inter-word;
+            max-width: 850px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* 4. Menu Tables Design */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        th {
+            background-color: var(--primary-mid);
+            color: white;
+            font-size: 1.1rem;
+            padding: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #f2edd3;
+            font-size: 1.05rem;
+            vertical-align: middle;
+            transition: all 0.3s ease;
+        }
+        tr:nth-child(even) { background-color: #fdfcf9; }
+        
+        tr:hover td {
+            background-color: #f7f1e6;
+            color: var(--primary-dark);
+        }
+        
+        .item-thumb-container {
+            width: 70px; height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary-mid);
+            display: inline-block;
+            margin-right: 15px;
+            vertical-align: middle;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+        tr:hover .item-thumb-container {
+            transform: scale(1.12) rotate(3deg);
+            border-color: var(--accent-gold);
+        }
+        .item-thumb-container img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+        .item-name {
+            display: inline-block;
+            vertical-align: middle;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .price-tag {
+            color: var(--primary-mid);
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+        tr:hover .price-tag {
+            color: var(--accent-gold);
+        }
+
+        /* 5. Image Gallery */
+        .gallery-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            border: 5px solid white;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .gallery-container img {
+            width: 250px; height: 180px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05) translateY(-8px);
+            box-shadow: 0 12px 25px rgba(61, 37, 22, 0.15);
+            border-color: var(--accent-gold);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* 6. Contact Section */
+        .contact-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+        .info-block {
+            padding: 12px 22px;
+            background: var(--bg-cream);
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-gold);
+            color: var(--primary-dark);
+            margin: 5px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            max-width: 550px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        form label {
+            margin-top: 15px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            font-size: 0.95rem;
+        }
+        form input, form textarea {
+            padding: 14px;
+            margin-top: 6px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: #fafafa;
+            transition: all 0.3s ease;
+        }
+        form input:focus, form textarea:focus {
+            border-color: var(--accent-gold);
+            outline: none;
+            background-color: #fff;
+            box-shadow: 0 0 8px rgba(197, 160, 89, 0.25);
+            transform: translateX(4px);
+        }
+        form button {
+            background-color: var(--primary-dark);
+            color: white;
+            border: none;
+            padding: 16px;
+            margin-top: 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(61, 37, 22, 0.2);
+            transition: all 0.3s ease;
+        }
+        form button:hover {
+            background-color: var(--primary-mid);
+            color: var(--accent-gold);
+            box-shadow: 0 7px 20px rgba(61, 37, 22, 0.3);
+            transform: translateY(-2px);
+        }
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: var(--primary-dark);
+            color: #ece5dd;
+            font-size: 0.95rem;
+            margin-top: 60px;
+            padding-right: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="home">
+        <h1>Fresh Café &amp; Restaurant</h1>
+        <p>“Welcome to Fresh Café — Enjoy the Best Coffee &amp; Food in Town!”</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#menu">Our Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <section id="about">
+        <h2>About Our Café</h2>
+        <p>
+            Welcome to Fresh Café, your cozy neighborhood spot for premium coffee and delicious homemade meals. 
+            We take pride in serving expertly brewed espresso, freshly baked pastries, and a variety of hearty dishes. 
+            Our atmosphere is warm, vibrant, and welcoming, making it the perfect place to work, relax, or catch up with friends. 
+            Don't miss out on our special signature dishes and exclusive seasonal drinks prepared daily with fresh, high-quality ingredients by our expert chefs.
+        </p>
+    </section>
+
+    <section id="menu">
+        <h2>Our Special Menu</h2>
+
+        <h3 class="menu-category-title">🍔 Delicious Food</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/beef_burger.jpg" alt="Beef Burger"></div>
+                        <span class="item-name">Beef Burger</span>
+                    </td>
+                    <td>Premium juicy beef patty with cheddar cheese &amp; special sauce</td>
+                    <td class="price-tag">$7.50</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/chicken_burger.jpg" alt="Chicken Burger"></div>
+                        <span class="item-name">Chicken Burger</span>
+                    </td>
+                    <td>Crispy fried chicken breast, fresh lettuce, and mayonnaise</td>
+                    <td class="price-tag">$7.00</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/pizza.jpg" alt="Pizza"></div>
+                        <span class="item-name">Pizza</span>
+                    </td>
+                    <td>Freshly baked crust with rich mozzarella and Italian herbs</td>
+                    <td class="price-tag">$8.50</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/shawarma.jpg" alt="Shawarma"></div>
+                        <span class="item-name">Shawarma</span>
+                    </td>
+                    <td>Spiced beef wraps with tahini sauce and pickled cucumbers</td>
+                    <td class="price-tag">$6.50</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/pasta.jpg" alt="Pasta"></div>
+                        <span class="item-name">Pasta</span>
+                    </td>
+                    <td>Delicious pasta tossed in rich red sauce or creamy white sauce</td>
+                    <td class="price-tag">$6.00</td>
+                </tr>
+            </tbody>
+        </table>
+		<h3 class="menu-category-title">🥞 Sweet Desserts</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/pancakes.jpg" alt="Pancakes"></div>
+                        <span class="item-name">Pancakes</span>
+                    </td>
+                    <td>Fluffy golden stacked pancakes with warm maple syrup</td>
+                    <td class="price-tag">$5.00</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/waffles.jpg" alt="Waffles"></div>
+                        <span class="item-name">Waffles</span>
+                    </td>
+                    <td>Crispy hot waffles topped with fresh fruits and Nutella</td>
+                    <td class="price-tag">$5.50</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/cake.jpg" alt="Cake"></div>
+                        <span class="item-name">Cake</span>
+                    </td>
+                    <td>Rich fudge chocolate cake layers with chocolate ganache</td>
+                    <td class="price-tag">$4.40</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/croissant.jpg" alt="Croissant"></div>
+                        <span class="item-name">Croissant</span>
+                    </td>
+                    <td>Flaky French pastry served warm with butter or chocolate</td>
+                    <td class="price-tag">$3.00</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/cinnamon.jpg" alt="Cinnamon Rolls"></div>
+                        <span class="item-name">Cinnamon Rolls</span>
+                    </td>
+                    <td>Soft baked cinnabon roll topped with cream cheese frosting</td>
+                    <td class="price-tag">$4.00</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/donut.jpg" alt="Donut"></div>
+                        <span class="item-name">Donut</span>
+                    </td>
+                    <td>Freshly baked soft donut with sugar glaze and sprinkles</td>
+                    <td class="price-tag">$2.50</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 class="menu-category-title">☕ Refreshing Drinks</h3>
+        
+        <h4 class="menu-subcategory-title">~ Hot Drinks ~</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/coffee.jpg" alt="Coffee"></div>
+                        <span class="item-name">Coffee</span>
+                    </td>
+                    <td>Traditional rich espresso brewed with high-quality beans</td>
+                    <td class="price-tag">$3.00</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/nescafe.jpg" alt="Nescafe"></div>
+                        <span class="item-name">Nescafe</span>
+                    </td>
+                    <td>Smooth instant coffee blended with creamy hot milk foam</td>
+                    <td class="price-tag">$3.50</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/tea.jpg" alt="Tea"></div>
+                        <span class="item-name">Tea</span>
+                    </td>
+                    <td>Classic hot black tea served rich and traditional</td>
+                    <td class="price-tag">$2.00</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/sahlab.png" alt="Sahlab"></div>
+                        <span class="item-name">Sahlab</span>
+                    </td>
+                    <td>Warm winter milk drink topped with nuts and cinnamon</td>
+                    <td class="price-tag">$4.00</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/hot_chocolate.jpg" alt="Hot Chocolate"></div>
+                        <span class="item-name">Hot Chocolate</span>
+                    </td>
+                    <td>Creamy steamed milk with melted Belgian dark chocolate</td>
+                    <td class="price-tag">$4.50</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4 class="menu-subcategory-title">~ Cold Drinks ~</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/lemon_juice.jpg" alt="Lemon Juice"></div>
+                        <span class="item-name">Lemon Juice</span>
+                    </td>
+                    <td>Freshly squeezed zesty lemon juice served ice cold</td>
+                    <td class="price-tag">$3.50</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/strawberry_juice.png" alt="Strawberry Juice"></div>
+                        <span class="item-name">Strawberry Juice</span>
+                    </td>
+                    <td>Freshly blended organic strawberries served chilled</td>
+                    <td class="price-tag">$4.00</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/mango_juice.jpg" alt="Mango Juice"></div>
+                        <span class="item-name">Mango Juice</span>
+                    </td>
+                    <td>Thick and sweet natural mango juice with ice cubes</td>
+                    <td class="price-tag">$4.50</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/ice_coffee.jpg" alt="Ice Coffee"></div>
+                        <span class="item-name">Ice Coffee</span>
+                    </td>
+                    <td>Chilled espresso mixed with cold milk and vanilla syrup</td>
+                    <td class="price-tag">$4.50</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/boba_juice.jpg" alt="Boba Juice"></div>
+                        <span class="item-name">Boba Juice</span>
+                    </td>
+                    <td>Special iced drink served with delicious chewy boba pearls</td>
+                    <td class="price-tag">$5.00</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-thumb-container"><img src="photos/icetea.jpg" alt="Iced Tea"></div>
+                        <span class="item-name">Iced Tea</span>
+                    </td>
+                    <td>Refreshing cold tea infused with natural sweet peach flavor</td>
+                    <td class="price-tag">$3.50</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="gallery">
+        <h2>Our Gallery</h2> 
+		<details style="text-align: center; cursor: pointer;">
+            <summary style="
+                background-color: var(--primary-dark); 
+                color: var(--accent-gold); 
+                padding: 14px 28px; 
+                font-size: 1.1rem; 
+                font-weight: bold; 
+                display: inline-block; 
+                border-radius: 8px; 
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+                outline: none; 
+                user-select: none;">
+                ✨Click to View Gallery✨
+            </summary>
+        <div class="gallery-container">
+            <div class="gallery-item"><img src="photos/beef_burger.jpg" alt="Juicy Beef Burger"></div>
+            <div class="gallery-item"><img src="photos/chicken_burger.jpg" alt="Crispy Chicken Burger"></div>
+            <div class="gallery-item"><img src="photos/pizza.jpg" alt="Fresh Baked Pizza"></div>
+            <div class="gallery-item"><img src="photos/shawarma.jpg" alt="Delicious Shawarma"></div>
+            <div class="gallery-item"><img src="photos/pasta.jpg" alt="Italian Gourmet Pasta"></div>
+            
+            <div class="gallery-item"><img src="photos/pancakes.jpg" alt="Fluffy Pancakes"></div>
+            <div class="gallery-item"><img src="photos/waffles.jpg" alt="Sweet Chocolate Waffles"></div>
+            <div class="gallery-item"><img src="photos/cake.jpg" alt="Fudge Chocolate Cake"></div>
+            <div class="gallery-item"><img src="photos/cinnamon.jpg" alt="Fresh Cinnamon Rolls"></div>
+           <div class="gallery-item"><img src="photos/croissant.jpg" alt="Croissant"></div>
+			<div class="gallery-item"><img src="photos/donut.jpg" alt="donut"></div>
+			
+            <div class="gallery-item"><img src="photos/coffee.jpg" alt="Premium Espresso Coffee"></div>
+			<div class="gallery-item"><img src="photos/nescafe.jpg" alt="nescafe"></div>
+			<div class="gallery-item"><img src="photos/tea.jpg" alt="HOT TEA"></div>
+			<div class="gallery-item"><img src="photos/sahlab.png" alt="Sahlab"></div>
+			<div class="gallery-item"><img src="photos/hot_chocolate.jpg" alt="HOT CHOCOLTE "></div>
+			
+			<div class="gallery-item"><img src="photos/lemon_juice.jpg" alt="Lemon Juice"></div>
+			<div class="gallery-item"><img src= "photos/strawberry_juice.png" alt="Strawberry Juice "></div>
+			<div class="gallery-item"><img src="photos/mango_juice.jpg" alt=" Mango Juice "></div>
+            <div class="gallery-item"><img src="photos/ice_coffee.jpg" alt="Refreshing Iced Coffee"></div>
+            <div class="gallery-item"><img src="photos/boba_juice.jpg" alt="Delicious Boba Juice"></div>
+			<div class="gallery-item"><img src="photos/icetea.jpg" alt="Ice TEA"></div>
+			
+        </div>
+		</details>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        
+        <div class="contact-info">
+            <div class="info-block">📞 Phone: +20 100 123 4567</div>
+            <div class="info-block">📧 Email: freshcafe@gmail.com</div>
+            <div class="info-block">📍 Address: Cairo, Egypt</div>
+        </div>
+
+        <form action="#" method="post">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            <label for="message">Your Message:</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Fresh Café | All Rights Reserved</p>
+    </footer>
+			
+</body>
+</html>
